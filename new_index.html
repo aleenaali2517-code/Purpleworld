@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BTS Fun Zone 💜</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    .song {
+      margin: 20px 0;
+    }
+
+    .quiz {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      max-width: 400px;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      background-color: #ff4d6d;
+      color: white;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .score {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: float 4s linear forwards;
+      color: purple;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      50% { transform: translateY(-50vh) scale(1.3); opacity: 0.7; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>BTS Fun Zone 💜</h1>
+
+  <!-- Songs Section -->
+  <div class="song">
+    <h2>Listen to BTS Songs 💜</h2>
+
+    <p>Dynamite 🎵</p>
+    <iframe width="320" height="180" src="https://www.youtube.com/embed/gdZLi9oWNZg" 
+    title="Dynamite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+    <p>Butter 🎵</p>
+    <iframe width="320" height="180" src="https://www.youtube.com/embed/WMweEpGlu_U" 
+    title="Butter" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+    <p>Permission to Dance 🎵</p>
+    <iframe width="320" height="180" src="https://www.youtube.com/embed/CuklIb9d3fI" 
+    title="Permission to Dance" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+
+  <!-- Quiz Section -->
+  <div class="quiz">
+    <h2>BTS Quiz 📝</h2>
+    <p id="question">Question will appear here</p>
+    <button onclick="answer(this.innerText)">Option 1</button>
+    <button onclick="answer(this.innerText)">Option 2</button>
+    <button onclick="answer(this.innerText)">Option 3</button>
+
+    <p id="score" class="score"></p>
+  </div>
+
+  <script>
+    let score = 0;
+    let questionIndex = 0;
+
+    const quizData = [
+      { question: "Who is the leader of BTS?", options: ["RM", "Jin", "Suga"], correct: "RM" },
+      { question: "Which BTS member is known for his dancing skills?", options: ["Jimin", "V", "Jungkook"], correct: "Jimin" },
+      { question: "Which BTS song has the lyrics 'Cause I, I, I'm in the stars tonight'?", options: ["Dynamite", "Butter", "Permission to Dance"], correct: "Dynamite" },
+      { question: "Who is known as the 'Golden Maknae'?", options: ["Jungkook", "V", "J-Hope"], correct: "Jungkook" },
+      { question: "Which member is famous for his deep voice and rapping?", options: ["Suga", "Jin", "RM"], correct: "Suga" },
+      { question: "Which song starts with 'Smooth like butter'?", options: ["Butter", "Dynamite", "Boy With Luv"], correct: "Butter" },
+      { question: "Who is the vocalist known for his angelic voice?", options: ["Jin", "V", "Jimin"], correct: "V" },
+      { question: "Which BTS song is about loving yourself?", options: ["Love Myself", "DNA", "Mic Drop"], correct: "Love Myself" },
+      { question: "Which BTS member is nicknamed 'Hobi'?", options: ["J-Hope", "RM", "Suga"], correct: "J-Hope" },
+      { question: "Which BTS song has choreography with hand movements like signing 'PTD'?", options: ["Permission to Dance", "Butter", "Dynamite"], correct: "Permission to Dance" }
+    ];
+
+    // Initialize first question
+    function loadQuestion() {
+      const current = quizData[questionIndex];
+      document.getElementById("question").innerText = current.question;
+      const buttons = document.querySelectorAll(".quiz button");
+      buttons.forEach((btn, i) => btn.innerText = current.options[i]);
+    }
+
+    function answer(selected) {
+      const current = quizData[questionIndex];
+      if(selected === current.correct) {
+        score++;
+        createHeart(); // Purple heart appears when correct
+      }
+
+      questionIndex++;
+      if(questionIndex < quizData.length) {
+        loadQuestion();
+      } else {
+        document.getElementById("question").innerText = "Quiz Finished! 🎉";
+        document.querySelectorAll(".quiz button").forEach(btn => btn.style.display = "none");
+        document.getElementById("score").innerText = `Your Score: ${score} / ${quizData.length}`;
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "💜";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 4000);
+    }
+
+    loadQuestion(); // Load first question
+  </script>
+
+</body>
+  </html>
